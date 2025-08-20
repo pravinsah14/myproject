@@ -9,6 +9,7 @@ export interface InputFieldProps {
   placeholder?: string;
   helperText?: string; // Corrected prop name from "helper Text" [cite: 23]
   errorMessage?: string;
+   defaultValue?: string;
   disabled?: boolean;
   invalid?: boolean;
   loading?: boolean;

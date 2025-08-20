@@ -2,22 +2,30 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { DataTable } from './DataTable';
 
 // Mock Data for the table
-const mockUsers = [
-    { id: 1, name: 'John Doe', age: 32, city: 'New York' },
-    { id: 2, name: 'Jane Smith', age: 28, city: 'London' },
-    { id: 3, name: 'Sam Green', age: 45, city: 'Paris' },
-    { id: 4, name: 'Alice Brown', age: 23, city: 'Tokyo' },
+type User = {
+  id: number;
+  name: string;
+  age: number;
+  city: string;
+};
+
+const mockUsers: User[] = [
+  { id: 1, name: 'John Doe', age: 32, city: 'New York' },
+  { id: 2, name: 'Jane Smith', age: 28, city: 'London' },
+  { id: 3, name: 'Sam Green', age: 45, city: 'Paris' },
+  { id: 4, name: 'Alice Brown', age: 23, city: 'Tokyo' },
 ];
 
-const mockColumns = [
-    { key: 'name', title: 'Name', sortable: true },
-    { key: 'age', title: 'Age', sortable: true },
-    { key: 'city', title: 'City' },
+// ✅ Properly typed columns
+const mockColumns: { key: keyof User; title: string; sortable?: boolean }[] = [
+  { key: 'name', title: 'Name', sortable: true },
+  { key: 'age', title: 'Age', sortable: true },
+  { key: 'city', title: 'City' },
 ];
 
-const meta: Meta<typeof DataTable> = {
+const meta: Meta<typeof DataTable<User>> = {
   title: 'Components/DataTable',
-  component: DataTable,
+  component: DataTable<User>,
   tags: ['autodocs'],
 };
 
